@@ -26,7 +26,8 @@ A responsive recipe page for a simple omelette: hero image, introduction, prepar
 
 ### Links
 
-- Solution URL: [GitHub repository](https://github.com/Avi-E-Koenig/recipe-page)
+- Solution URL: [Frontend Mentor solution](https://www.frontendmentor.io/solutions/recipe-page-with-semantic-lists-accessible-table-and-figma-tokens-M04KMov3TN)
+- Repository: [GitHub](https://github.com/Avi-E-Koenig/recipe-page)
 - Live Site URL: [avi-e-koenig.github.io/recipe-page](https://avi-e-koenig.github.io/recipe-page/)
 
 ## My process
