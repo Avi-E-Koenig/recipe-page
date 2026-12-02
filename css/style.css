@@ -1,0 +1,310 @@
+/* ---------- Fonts (starter assets) ---------- */
+@font-face {
+  font-family: "Outfit";
+  src: url("../assets/fonts/outfit/Outfit-VariableFont_wght.ttf")
+    format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Young Serif";
+  src: url("../assets/fonts/young-serif/YoungSerif-Regular.ttf")
+    format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- Design tokens (style-guide.md + Figma) ---------- */
+:root {
+  --clr-white: hsl(0, 0%, 100%);
+  --clr-stone-100: hsl(30, 54%, 90%);
+  --clr-stone-150: hsl(30, 18%, 87%);
+  --clr-stone-600: hsl(30, 10%, 34%);
+  --clr-stone-900: hsl(24, 5%, 18%);
+  --clr-brown-800: hsl(14, 45%, 36%);
+  --clr-rose-800: hsl(332, 51%, 32%);
+  --clr-rose-50: hsl(330, 100%, 98%);
+
+  --ff-serif: "Young Serif", serif;
+  --ff-sans: "Outfit", sans-serif;
+  --fw-regular: 400;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  --fs-preset-1: 2.25rem; /* 36px mobile, 40px desktop */
+  --fs-preset-2: 1.75rem; /* 28px */
+  --fs-preset-3: 1.25rem; /* 20px */
+  --fs-preset-4: 1rem; /* 16px */
+
+  --space-100: 0.5rem; /* 8px */
+  --space-150: 0.75rem; /* 12px */
+  --space-200: 1rem; /* 16px */
+  --space-300: 1.5rem; /* 24px */
+  --space-400: 2rem; /* 32px */
+  --space-500: 2.5rem; /* 40px */
+  --space-1600: 8rem; /* 128px */
+
+  --divider: 1px solid var(--clr-stone-150);
+  --divider-width: 1px;
+
+  --radius-card: 1.5rem; /* 24px */
+  --radius-box: 0.75rem; /* 12px */
+}
+
+/* ---------- Minimal reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+ul[role="list"] {
+  list-style: none;
+  padding: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Page ---------- */
+body {
+  font-family: var(--ff-sans);
+  font-size: var(--fs-preset-4);
+  font-weight: var(--fw-regular);
+  line-height: 1.5;
+  color: var(--clr-stone-600);
+  background-color: var(--clr-white);
+}
+
+/* ---------- Recipe card (mobile: full-bleed, no card) ---------- */
+.recipe {
+  background-color: var(--clr-white);
+}
+
+.recipe__image {
+  width: 100%;
+}
+
+.recipe__content {
+  display: grid;
+  gap: var(--space-400);
+  padding: var(--space-500) var(--space-400);
+}
+
+.recipe__header {
+  display: grid;
+  gap: var(--space-300);
+}
+
+.recipe__title {
+  font-family: var(--ff-serif);
+  font-size: var(--fs-preset-1);
+  font-weight: var(--fw-regular);
+  line-height: 1;
+  color: var(--clr-stone-900);
+}
+
+.recipe__section {
+  display: grid;
+  gap: var(--space-300);
+}
+
+/* Dividers between ingredients, instructions and nutrition.
+   Figma's lines take no space, so the border width comes out of the padding. */
+.recipe__section + .recipe__section {
+  padding-top: calc(var(--space-400) - var(--divider-width));
+  border-top: var(--divider);
+}
+
+.recipe__heading {
+  font-family: var(--ff-serif);
+  font-size: var(--fs-preset-2);
+  font-weight: var(--fw-regular);
+  line-height: 1;
+  color: var(--clr-brown-800);
+}
+
+/* ---------- Preparation time box ---------- */
+.prep {
+  display: grid;
+  gap: var(--space-200);
+  padding: var(--space-300);
+  background-color: var(--clr-rose-50);
+  border-radius: var(--radius-box);
+}
+
+.prep__title {
+  font-size: var(--fs-preset-3);
+  font-weight: var(--fw-semibold);
+  line-height: 1;
+  color: var(--clr-rose-800);
+}
+
+/* ---------- Lists ---------- */
+strong {
+  font-weight: var(--fw-bold);
+}
+
+/* Bullet: 4px dot centred in a 16px column, text starts 40px in */
+.bullets {
+  display: grid;
+  gap: var(--space-100);
+  --dot-color: var(--clr-brown-800);
+}
+
+.bullets--rose {
+  --dot-color: var(--clr-rose-800);
+}
+
+.bullets li {
+  position: relative;
+  padding-left: var(--space-500);
+}
+
+.bullets li::before {
+  content: "";
+  position: absolute;
+  left: var(--space-100);
+  top: calc(0.75em - 2px); /* centre of the first line */
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: var(--dot-color);
+}
+
+.steps {
+  display: grid;
+  gap: var(--space-100);
+  padding-left: var(--space-300);
+}
+
+.steps li {
+  padding-left: var(--space-200);
+}
+
+.steps li::marker {
+  color: var(--clr-brown-800);
+  font-weight: var(--fw-bold);
+}
+
+/* ---------- Nutrition table ---------- */
+.nutrition {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.nutrition tr + tr {
+  border-top: var(--divider);
+}
+
+.nutrition tr + tr :is(th, td) {
+  padding-top: calc(var(--space-150) - var(--divider-width));
+}
+
+.nutrition th,
+.nutrition td {
+  width: 50%;
+  padding-block: var(--space-150);
+  text-align: left;
+}
+
+.nutrition tr:first-child :is(th, td) {
+  padding-top: 0;
+}
+
+.nutrition tr:last-child :is(th, td) {
+  padding-bottom: 0;
+}
+
+.nutrition th {
+  padding-inline: var(--space-400) var(--space-100);
+  font-weight: var(--fw-regular);
+}
+
+.nutrition td {
+  padding-inline: var(--space-100) var(--space-400);
+  font-weight: var(--fw-bold);
+  color: var(--clr-brown-800);
+}
+
+/* ---------- Tablet & desktop: centred card ---------- */
+@media (min-width: 40em) {
+  :root {
+    --fs-preset-1: 2.5rem; /* 40px */
+  }
+
+  body {
+    background-color: var(--clr-stone-100);
+  }
+
+  main {
+    padding-block: var(--space-1600);
+  }
+
+  .recipe {
+    /* 616px at 768px (Figma tablet), capped at 736px (desktop) */
+    width: min(46rem, 100% - 9.5rem);
+    margin-inline: auto;
+    display: grid;
+    gap: var(--space-500);
+    padding: var(--space-500);
+    border-radius: var(--radius-card);
+  }
+
+  .recipe__image {
+    height: 18.75rem; /* 300px */
+    object-fit: cover;
+    border-radius: var(--radius-box);
+  }
+
+  .recipe__content {
+    padding: 0;
+  }
+}
+
+/* ---------- Attribution ---------- */
+.attribution {
+  padding: var(--space-300);
+  font-size: 0.6875rem;
+  text-align: center;
+  color: var(--clr-stone-900);
+}
+
+.attribution a {
+  color: var(--clr-brown-800);
+  text-underline-offset: 2px;
+}
+
+.attribution a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.attribution a:focus-visible {
+  outline: 2px solid var(--clr-brown-800);
+  outline-offset: 2px;
+}
+
+@media (min-width: 40em) {
+  .attribution {
+    margin-top: calc(-1 * var(--space-1600) + var(--space-300));
+  }
+}
